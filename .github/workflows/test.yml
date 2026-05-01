@@ -1,0 +1,24 @@
+name: Otomatik QA Testleri
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test_yap:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Kodu Çek
+      uses: actions/checkout@v3
+
+    - name: Python Kur
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Unit Testleri Çalıştır
+      run: |
+        python test_validator.py
